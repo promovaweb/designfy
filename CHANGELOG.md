@@ -4,6 +4,12 @@ Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-05
+
+### Corrigido
+
+- O setup MCP do Antigravity resolve o caminho absoluto do comando pelo `PATH` do processo atual, e o teste deixa de depender do Designfy instalado na máquina. A 0.3.0 ficou sem binários porque o workflow de release reprovou esse teste.
+
 ## [0.3.0] - 2026-12-05
 
 ### Adicionado
