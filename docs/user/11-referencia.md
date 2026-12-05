@@ -65,7 +65,7 @@ Para mudar a tela inicial da TUI ou o formato padrão da saída do CLI, consulte
 | `tui.mouse` | boolean | `true` | clique, hover e roda na TUI |
 | `tui.theme` | `terminal`, `night`, `day` | `terminal` | paleta da TUI |
 | `skills.source` | string | `promovaweb/designfy` | repositório das skills internas |
-| `skills.agents` | string | `universal,claude-code,codex,opencode` | agentes de destino separados por vírgula |
+| `skills.agents` | string | `universal,claude-code,codex,antigravity-cli,opencode` | agentes de destino separados por vírgula |
 | `deps.packageManager` | `auto`, `npm`, `pnpm`, `bun`, `yarn` | `auto` | gerenciador da instalação |
 | `capture.viewports` | string | `mobile,desktop` | viewports separados por vírgula |
 | `capture.outDir` | string | `.designfy/captures` | pasta das capturas |
@@ -92,7 +92,7 @@ File: ~/.designfy/settings.json (not created yet; defaults)
   deps.packageManager  "auto"
   output.colors        true
   output.format        "text"
-  skills.agents        "universal,claude-code,codex,opencode"
+  skills.agents        "universal,claude-code,codex,antigravity-cli,opencode"
   skills.source        "promovaweb/designfy"
   telemetry.enabled    false
   tui.icons            "auto"

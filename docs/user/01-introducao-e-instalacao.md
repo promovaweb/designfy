@@ -55,7 +55,7 @@ Confira o download com o `SHA256SUMS` da mesma release. Coloque o arquivo em uma
 Para disponibilizar a biblioteca de skills ao agente, indique ao `npx skills add` o repositório da Promovaweb. Essa instalação precisa de acesso ao GitHub.
 
 ```bash
-npx skills add promovaweb/designfy
+npx skills add promovaweb/designfy -a claude-code -a codex -a antigravity-cli -a opencode
 ```
 
 Dentro de uma aplicação, `designfy skills install` seleciona as skills compatíveis com o framework detectado. O capítulo 3 mostra como conferir essa seleção antes de instalar.

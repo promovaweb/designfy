@@ -2867,7 +2867,7 @@
             "options": [
               {
                 "name": "--client",
-                "description": "Comma-separated clients: claude, codex, opencode, cursor, gemini. Defaults to detected clients or claude.",
+                "description": "Comma-separated clients: claude, codex, opencode, cursor, gemini, antigravity. Defaults to detected clients or claude.",
                 "arguments": [
                   {
                     "name": "clients",

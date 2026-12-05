@@ -10,6 +10,7 @@ import { applySetup, detectClients, listMcpServers, mcpClients, planSetup, readS
 
 const server = { id: "designfy", command: "designfy", args: ["mcp"] };
 const files = {
+  antigravity: ".agents/plugins/designfy/mcp_config.json",
   claude: ".mcp.json",
   codex: ".codex/config.toml",
   opencode: "opencode.json",
@@ -32,7 +33,7 @@ function read(relative: string): string {
   return readFileSync(join(directory, relative), "utf8");
 }
 
-test("installs into all five clients and preserves all unrelated configuration", () => {
+test("installs into all six clients and preserves all unrelated configuration", () => {
   const existing = { command: "other", args: ["start"], env: { SETTING: "example" } };
   const otherJson = { arbitrary: { keep: true } };
   const toml = '# settings\r\nmodel = "example"\r\n\r\n[mcp_servers.other]\r\ncommand = "other"';
@@ -43,8 +44,8 @@ test("installs into all five clients and preserves all unrelated configuration",
   }
   expect(detectClients(directory)).toEqual(mcpClients);
   const plan = applySetup(directory, { servers: [server] });
-  expect(plan.entries.map(({ action }) => action)).toEqual(Array(5).fill("add"));
-  expect(plan.written).toHaveLength(5);
+  expect(plan.entries.map(({ action }) => action)).toEqual(Array(6).fill("add"));
+  expect(plan.written).toHaveLength(7);
   for (const client of mcpClients) {
     expect(readServerState(directory, client, server.id)).toBe("same");
     const contents = read(files[client]);
@@ -52,7 +53,9 @@ test("installs into all five clients and preserves all unrelated configuration",
       expect(contents).toBe(toml + '\r\n[mcp_servers.designfy]\r\ncommand = "designfy"\r\nargs = ["mcp"]\r\n');
     } else {
       const key = client === "opencode" ? "mcp" : "mcpServers";
-      const designfy = client === "opencode"
+      const designfy = client === "antigravity"
+        ? { command: Bun.which("designfy"), args: ["mcp"] }
+        : client === "opencode"
         ? { type: "local", command: ["designfy", "mcp"], enabled: true }
         : { command: "designfy", args: ["mcp"] };
       expect(contents).toBe(JSON.stringify({ ...otherJson, [key]: { other: existing, designfy } }, null, 2) + "\n");
@@ -61,7 +64,7 @@ test("installs into all five clients and preserves all unrelated configuration",
   const { clients, servers } = listMcpServers(directory);
   expect(clients).toEqual(mcpClients);
   expect(servers.find(({ id }) => id === "designfy")?.states).toEqual({
-    claude: "same", codex: "same", opencode: "same", cursor: "same", gemini: "same",
+    claude: "same", codex: "same", opencode: "same", cursor: "same", gemini: "same", antigravity: "same",
   });
   expect(JSON.stringify(servers)).not.toContain("SETTING");
   expect(applySetup(directory, { servers: [server] }).written).toEqual([]);
@@ -170,7 +173,7 @@ test("CLI configures catalog defaults, lists states, and preserves its existing 
   const catalog = await runMcp(["servers", "--json"]);
   expect(catalog.code).toBe(0);
   expect(JSON.parse(catalog.stdout).data.servers.find(({ id }: { id: string }) => id === "shadcn").states).toEqual({
-    claude: "absent", codex: "same", opencode: "absent", cursor: "same", gemini: "absent",
+    claude: "absent", codex: "same", opencode: "absent", cursor: "same", gemini: "absent", antigravity: "absent",
   });
   const listed = await runMcp(["--list", "--json"]);
   expect(listed.code).toBe(0);
@@ -217,4 +220,19 @@ test("mcp_servers lists catalog state over stdio without revealing values from p
   } finally {
     await client.close();
   }
+});
+
+test("Antigravity plans its plugin, preserves manifests and omits raw ClickUp API tools", () => {
+  const input = { servers: [{ id: "tasks", command: "/tools/clickupfy", args: ["mcp", "serve"] }], clients: ["antigravity" as const] };
+  expect(applySetup(directory, { ...input, dryRun: true }).written).toEqual([]);
+  expect(existsSync(join(directory, ".agents"))).toBe(false);
+  const manifest = ".agents/plugins/designfy/plugin.json";
+  write(manifest, '{"name":"custom","disabled":true}');
+  applySetup(directory, input);
+  expect(read(manifest)).toBe('{"name":"custom","disabled":true}');
+  expect(JSON.parse(read(files.antigravity)).mcpServers.tasks).toEqual({
+    command: "/tools/clickupfy", args: ["mcp", "serve"],
+  });
+  expect(applySetup(directory, input).written).toEqual([]);
+  expect(() => applySetup(directory, { ...input, servers: [{ id: "missing", command: "missing-l3-executable", args: [] }] })).toThrow("Cannot locate MCP executable");
 });

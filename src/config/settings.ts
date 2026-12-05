@@ -82,7 +82,7 @@ export const SETTINGS_SCHEMA: readonly SettingDefinition[] = Object.freeze([
   {
     key: "skills.agents",
     type: "string",
-    default: "universal,claude-code,codex,opencode",
+    default: "universal,claude-code,codex,antigravity-cli,opencode",
     description: "Comma-separated list of agents that receive installed skills.",
   },
   {

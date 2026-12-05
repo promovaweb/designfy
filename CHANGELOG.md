@@ -2,6 +2,11 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [Unreleased]
+
+- Compatibilidade das skills com Claude Code, Codex e Antigravity CLI, com links locais e instalação explícita nos quatro agentes.
+- Setup MCP com plugin de projeto do Antigravity, caminho absoluto do comando e modo enxuto para ClickUpfy.
+
 ## [0.2.5] - 2026-11-25
 
 ### Corrigido

@@ -1,7 +1,7 @@
 /** Reads the project MCP configuration and prepares or applies catalog server entries. */
 import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, realpathSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, isAbsolute, resolve } from "node:path";
 import { classifyFsError, error } from "../app/errors.ts";
 import { ExitCode } from "../app/exit-codes.ts";
 import { loadMcpCatalog } from "./catalog.ts";
@@ -12,6 +12,7 @@ const clientFiles = {
   opencode: "opencode.json",
   cursor: ".cursor/mcp.json",
   gemini: ".gemini/settings.json",
+  antigravity: ".agents/plugins/designfy/mcp_config.json",
 } as const;
 
 export type McpClient = keyof typeof clientFiles;
@@ -92,6 +93,7 @@ function sameArray(actual: unknown, expected: readonly string[]): boolean {
 
 function stateOf(entries: Config, client: McpClient, id: string, expected?: McpServerEntry): ServerState {
   if (!Object.hasOwn(entries, id)) return "absent";
+  if (expected) expected = clientServer(client, expected);
   const stored = entries[id];
   if (!isRecord(stored) || !expected) return "different";
   if (client === "opencode") {
@@ -118,6 +120,14 @@ export function listMcpServers(cwd: string) {
       states: Object.fromEntries(configs.map(({ client, servers }) => [client, stateOf(servers, client, server.id, server)])),
     })),
   };
+}
+
+/** Resolves Antigravity commands before persisting a shell-independent entry. */
+function clientServer(client: McpClient, server: McpServerEntry, strict = false): McpServerEntry {
+  if (client !== "antigravity") return server;
+  const command = isAbsolute(server.command) ? server.command : Bun.which(server.command);
+  if (!command && strict) throw error.config("Cannot locate MCP executable: " + server.command);
+  return { ...server, command: command ?? server.command };
 }
 
 function jsonEntry(client: McpClient, server: McpServerEntry): Config {
@@ -208,7 +218,7 @@ function updateToml(source: string, server: McpServerEntry, file: string): strin
   return updated;
 }
 
-function prepareSetup(cwd: string, { servers, clients, force }: SetupOptions) {
+function prepareSetup(cwd: string, { servers, clients, force }: SetupOptions, strict = false) {
   const detected = clients?.length ? clients : detectClients(cwd);
   const selected: readonly McpClient[] = detected.length ? detected : ["claude"];
   const entries: SetupEntry[] = [];
@@ -218,7 +228,8 @@ function prepareSetup(cwd: string, { servers, clients, force }: SetupOptions) {
     let toml = current.source ?? "";
     let changed = false;
     const records = { ...current.servers };
-    for (const server of new Map(servers.map((server) => [server.id, server])).values()) {
+    for (const original of new Map(servers.map((server) => [server.id, server])).values()) {
+      const server = clientServer(client, original, strict);
       const state = stateOf(current.servers, client, server.id, server);
       const action = state === "absent" ? "add" : state === "same" ? "skip" : force ? "replace" : "conflict";
       entries.push({ client, file: current.file, id: server.id, state, action });
@@ -226,6 +237,10 @@ function prepareSetup(cwd: string, { servers, clients, force }: SetupOptions) {
       changed = true;
       if (client === "codex") toml = updateToml(toml, server, current.file);
       else Object.defineProperty(records, server.id, { value: jsonEntry(client, server), enumerable: true, configurable: true });
+    }
+    if (client === "antigravity" && servers.length && entries.some((entry) => entry.client === client && entry.action !== "conflict")) {
+      const manifest = resolve(cwd, ".agents/plugins/designfy/plugin.json");
+      if (readClientFile(manifest) === undefined) updates.push({ file: manifest, contents: JSON.stringify({ name: "designfy" }, null, 2) + "\n" });
     }
     if (changed) {
       const contents = client === "codex" ? toml : JSON.stringify({ ...current.config, [current.key]: records }, null, 2) + "\n";
@@ -267,7 +282,7 @@ function writeConfig(file: string, contents: string): void {
 
 /** Applies approved additions and replacements, or returns the plan for a dry run. */
 export function applySetup(cwd: string, options: SetupOptions): SetupPlan {
-  const { entries, updates } = prepareSetup(cwd, options);
+  const { entries, updates } = prepareSetup(cwd, options, !options.dryRun);
   const written: string[] = [];
   if (!options.dryRun) {
     for (const { file, contents } of updates) {

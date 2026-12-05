@@ -13,7 +13,7 @@
    │ Installed ━━━━━━━━ 1/17 5%        │  c                 ◈ Credentials                           │vers in catalog                    │
    │ 11 internal · 6 external          │  d                 ≡ Docs                                  │ude 0  ○ codex 0                   │
    │ ● designfy installed              │  a                 ℹ About                                 │ncode 0  ○ cursor 0                │
-   │                                   │  Global                                                    │ini 0                              │
+   │                                   │  Global                                                    │ini 0  ○ antigravity 0             │
    ╰───────────────────────────────────│  Ctrl+K  :         ⌨ command palette                       │───────────────────────────────────╯
                                        │  1 … 9  0          open a numbered module                  │
    ╭─ 7 ≡ Viewspecs ───────────────────│  T                 ◐ change theme                          │

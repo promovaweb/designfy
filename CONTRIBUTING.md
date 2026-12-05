@@ -426,3 +426,8 @@ O passo a passo está em [RELEASING.md](RELEASING.md) e em
 
 Ao enviar uma contribuição, você concorda que ela entra sob a mesma licença
 do projeto, a [GNU AGPL 3.0](LICENSE).
+
+As skills de produto em `skills/` são expostas por links relativos em
+`.agents/skills/` e `.claude/skills/`. Codex e Antigravity leem a primeira;
+Claude Code lê a segunda. O setup MCP do Antigravity usa um plugin de
+projeto. Confira sua gravação com `bun test tests/mcp-clients.test.ts`.

@@ -201,7 +201,7 @@ export function createHomeScreen(): Screen {
     watch: () => {
       const cwd = process.cwd();
       const names = ["package.json", "components.json", "designfy.json", "skills-lock.json", "VIEWSPEC.md",
-        "viewspec", "src/styles", ".mcp.json", ".codex", "opencode.json", ".cursor", ".gemini"];
+        "viewspec", "src/styles", ".mcp.json", ".codex", "opencode.json", ".cursor", ".gemini", ".agents/plugins/designfy"];
       const files = names.map((file) => join(cwd, file));
       files.push(paths.settings(), paths.credentials(), paths.masterKey(),
         join(process.env.DESIGNFY_HOME_DIR || homedir(), ".agents", ".skill-lock.json"));

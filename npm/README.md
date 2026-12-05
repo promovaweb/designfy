@@ -101,7 +101,7 @@ A skill `designfy` ensina Claude Code, Codex, OpenCode e outros agentes a
 especificar, compor e revisar a interface:
 
 ```bash
-npx skills add promovaweb/designfy
+npx skills add promovaweb/designfy -a claude-code -a codex -a antigravity-cli -a opencode
 ```
 
 Dentro de um projeto, o `designfy skills install` escolhe as skills compatíveis

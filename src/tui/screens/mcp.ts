@@ -15,7 +15,7 @@ export function createMcpScreen() {
     id: "mcp", title: "MCP", icon: "agent", description: "Inspect and configure catalog MCP servers in project clients",
     empty: "No MCP servers in the catalog", multiple: true, listTitle: "MCP servers", detailTitle: "Clients",
     summary: () => `Client: ${client ?? "auto"} · Force: ${force ? "on" : "off"}`,
-    watch: (cwd) => [".mcp.json", ".codex/config.toml", "opencode.json", ".cursor/mcp.json", ".gemini/settings.json"].map((file) => join(cwd, file)),
+    watch: (cwd) => [".mcp.json", ".codex/config.toml", "opencode.json", ".cursor/mcp.json", ".gemini/settings.json", ".agents/plugins/designfy/mcp_config.json", ".agents/plugins/designfy/plugin.json"].map((file) => join(cwd, file)),
     load(cwd) {
       detected = detectClients(cwd);
       const { servers } = loadMcpCatalog();

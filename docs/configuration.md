@@ -25,7 +25,7 @@ Use notação de ponto para acessar as keys pelo CLI.
 | `tui.mouse` | boolean | `true` | mouse na TUI: clique, hover e roda. `false` devolve a seleção de texto ao terminal |
 | `tui.theme` | `terminal`, `night` ou `day` | `terminal` | paleta da TUI |
 | `skills.source` | string | `promovaweb/designfy` | repositório das skills internas |
-| `skills.agents` | string | `universal,claude-code,codex,opencode` | agentes de destino, separados por vírgula |
+| `skills.agents` | string | `universal,claude-code,codex,antigravity-cli,opencode` | agentes de destino, separados por vírgula |
 | `deps.packageManager` | `auto`, `npm`, `pnpm`, `bun` ou `yarn` | `auto` | gerenciador usado na instalação. `auto` usa a configuração do projeto ou o lockfile |
 | `capture.viewports` | string | `mobile,desktop` | viewports separados por vírgula |
 | `capture.outDir` | string | `.designfy/captures` | pasta das capturas, relativa ao projeto por padrão |

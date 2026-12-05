@@ -2,8 +2,8 @@
   "schema_version": 1,
   "version": "0.2.5",
   "edition": "v0.2.5",
-  "generated_at": "2026-11-25T21:28:15Z",
-  "source_sha256": "f837fd9646576ebd62f5891e217f51ac0389fa25dd993eda5b5c87ade7fb34ce",
+  "generated_at": "2026-12-05T12:18:12Z",
+  "source_sha256": "e6415b476707f836d0b49b389fc1520b8df8e46e29725cd560a479d6020f2bfc",
   "sources": [
     ".ebook/build-ebook.mjs",
     ".ebook/epub.css",
@@ -36,11 +36,11 @@
   "artifacts": {
     "pdf": {
       "file": "Designfy-Guia-do-Usuario-v0.2.5.pdf",
-      "sha256": "629c5b179c5c3bf6902b223164575afdef6675219e032831733a7c553494cdba"
+      "sha256": "072100905c56e0a2bcf5543901b0d5ff638b2a82be1b19c42da5dacdb5aba247"
     },
     "epub": {
       "file": "Designfy-Guia-do-Usuario-v0.2.5.epub",
-      "sha256": "c581d522d9f3cf258edf678e5ccf5551dee345f1b726833f660e761008dd99bd"
+      "sha256": "d6d9414520dc306a1ab4acd47cd46b8a3dae5488e14e02c0abb31c17523e2596"
     }
   }
 }

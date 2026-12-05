@@ -137,3 +137,13 @@ permissões da pasta, settings, origem da chave, leitura do cofre,
 Node, npx, configuração do projeto, major e CSS do Tailwind, compatibilidade do registro e guia. Não grava
 arquivos e não retorna valores de credenciais. Cada check traz `name`,
 `status` (`ok`, `warn` ou `fail`) e `detail`.
+
+## Antigravity CLI
+
+`designfy mcp setup --client antigravity` grava os servidores em
+`.agents/plugins/designfy/mcp_config.json` e cria `plugin.json` quando ele
+não existe. O manifesto existente é preservado. O comando resolve cada
+executável pelo PATH da instalação e grava o caminho absoluto; se o programa
+não for encontrado, a configuração não é gravada. `--dry-run` mostra o plano sem criar o plugin e `--force`
+autoriza substituir entradas diferentes. Este setup trabalha no projeto;
+não altera `~/.gemini/config/mcp_config.json`.
