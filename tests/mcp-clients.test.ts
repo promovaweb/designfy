@@ -8,6 +8,12 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { HOME_VARIABLE } from "../src/config/paths.ts";
 import { applySetup, detectClients, listMcpServers, mcpClients, planSetup, readServerState } from "../src/design/mcp-clients.ts";
 
+// The Antigravity entry stores the absolute command path, so the suite places a
+// stand-in `designfy` executable on PATH instead of depending on the machine.
+const fakeBin = mkdtempSync(join(tmpdir(), "designfy-bin-"));
+writeFileSync(join(fakeBin, "designfy"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+process.env.PATH = `${fakeBin}:${process.env.PATH ?? ""}`;
+
 const server = { id: "designfy", command: "designfy", args: ["mcp"] };
 const files = {
   antigravity: ".agents/plugins/designfy/mcp_config.json",
@@ -54,7 +60,7 @@ test("installs into all six clients and preserves all unrelated configuration", 
     } else {
       const key = client === "opencode" ? "mcp" : "mcpServers";
       const designfy = client === "antigravity"
-        ? { command: Bun.which("designfy"), args: ["mcp"] }
+        ? { command: Bun.which("designfy", { PATH: process.env.PATH ?? "" }), args: ["mcp"] }
         : client === "opencode"
         ? { type: "local", command: ["designfy", "mcp"], enabled: true }
         : { command: "designfy", args: ["mcp"] };

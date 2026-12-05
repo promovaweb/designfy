@@ -125,7 +125,7 @@ export function listMcpServers(cwd: string) {
 /** Resolves Antigravity commands before persisting a shell-independent entry. */
 function clientServer(client: McpClient, server: McpServerEntry, strict = false): McpServerEntry {
   if (client !== "antigravity") return server;
-  const command = isAbsolute(server.command) ? server.command : Bun.which(server.command);
+  const command = isAbsolute(server.command) ? server.command : Bun.which(server.command, { PATH: process.env.PATH ?? "" });
   if (!command && strict) throw error.config("Cannot locate MCP executable: " + server.command);
   return { ...server, command: command ?? server.command };
 }
