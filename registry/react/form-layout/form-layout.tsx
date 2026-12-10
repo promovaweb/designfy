@@ -60,7 +60,7 @@ export function FormLayout({ sections, headingLevel = 2, onSubmit, submitLabel, 
       </li>)}</ul>
     </div>}
     <div data-df-stagger className={cn("space-y-5", !boxed && "divide-y divide-border")}>
-      {sections.map(({ id, title, description, fields }) => <section key={id} aria-labelledby={id} className={cn("grid min-w-0 gap-4 p-4 motion-safe:animate-df-fade-up sm:p-6 [animation-delay:calc(var(--df-i,0)*var(--stagger))]", boxed && "rounded-xl border border-border bg-card", layout === "columns" && "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-8")}>
+      {sections.map(({ id, title, description, fields }) => <section key={id} aria-labelledby={id} className={cn("grid min-w-0 gap-4 p-4 motion-safe:animate-df-fade-up sm:p-6 [animation-delay:calc(var(--df-i,0)*var(--stagger))]", boxed && "rounded-lg border border-border bg-card", layout === "columns" && "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-8")}>
         <div><Heading id={id} className="font-heading text-lg font-semibold">{title}</Heading>{description && <p className="mt-1 max-w-[45ch] text-sm text-muted-foreground">{description}</p>}</div>
         <div className="grid min-w-0 gap-5">{fields}</div>
       </section>)}

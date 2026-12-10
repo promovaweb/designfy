@@ -50,8 +50,12 @@ para preencher antes de escrever código.
    ação permite.
 7. **Resposta imediata.** Toda ação mostra em até 100 ms que foi recebida:
    botão com progresso, linha atualizada, aviso.
-8. **Densidade do guia.** Arejada, média ou compacta, uma só para o
-   sistema inteiro, com área de toque de 44 px no celular.
+8. **Layout fluido, densidade consistente e Switch no lugar de checkbox.**
+   Telas de sistema ocupam toda a largura útil sem container de largura máxima
+   (a medida de leitura mora dentro do cartão), sem lateral direita quando o
+   trabalho é em coluna única, e usam `Switch` no lugar de checkbox, inclusive
+   na seleção de tabelas. Mantenha uma densidade única no sistema com área de
+   toque de 44 px no celular.
 9. **Primitivos acessíveis.** Diálogo, menu, combobox, abas e tabela vêm
    do shadcn ou do ReUI; não reescreva comportamento de teclado e foco.
 10. **Número se compara.** Algarismos tabulares, alinhamento à direita,
@@ -60,8 +64,11 @@ para preencher antes de escrever código.
     em tela de trabalho.
 12. **O celular é planejado.** Tabela vira cartões ou rola na própria
     caixa, a barra lateral vira gaveta, as ações vão para o pé.
-13. **Tema e mais nada.** Papéis do tema, inclusive `sidebar-*` e
-    `chart-*`.
+13. **Tema do projeto e mais nada.** Leia o tema com `designfy theme show`,
+    mapeie os tokens da casa para os papéis do tema (inclusive `sidebar-*` e
+    `chart-*`), ajuste as variantes dos componentes do registro e confira com
+    `designfy theme check`. Sem tema próprio, aplique o padrão do Designfy
+    (`designfy-theme`, Marinho padrão ou `[data-theme="teal"]`).
 14. **Em projeto com Specsfy, a spec e o `DESIGNSYSTEM.MD` vêm antes.** A
     tela segue a seção "Interface" da spec e os padrões de CRUD e de
     dashboard do `DESIGNSYSTEM.MD`; os componentes já registrados no

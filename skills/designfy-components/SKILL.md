@@ -49,9 +49,13 @@ Modelos em `assets/`: [componente-react.tsx](assets/componente-react.tsx),
    implementação cobre.
 2. **Reaproveite antes de criar.** Ordem de busca: componente que o projeto
    já tem, registro do Designfy, shadcn, ReUI. Só então escreva um novo.
-3. **Tema e mais nada.** Cores, fontes, raios e sombras pelos papéis do
-   tema. Nenhuma cor literal, classe de paleta fixa, cor arbitrária ou
-   `font-family`. Sem `dark:` para cor.
+3. **Tema do projeto e mais nada.** Antes de compor, leia o tema com
+   `designfy theme show`, mapeie os tokens do projeto para os papéis do
+   shadcn/Tailwind e ajuste as variantes dos componentes do registro ao tema
+   encontrado, conferindo com `designfy theme check`. Sem tema próprio, aplique
+   o padrão do Designfy (`designfy-theme`). Cores, fontes, raios, densidade e
+   sombras vêm só dos papéis do tema. Nenhuma cor literal, classe de paleta
+   fixa, cor arbitrária ou `font-family`. Sem `dark:` para cor.
 4. **Conteúdo por propriedade.** Nenhum texto com cara de real dentro do
    componente. Região opcional sem conteúdo não rende nada.
 5. **Todos os estados.** Padrão, hover, foco visível, ativo, desativado,
@@ -103,9 +107,10 @@ que faltam e itens `shadcn:` a instalar. Resolva tudo antes de importar.
 ### 4. Compor
 
 Monte a tela com os componentes na ordem de `## Estrutura`, passando o
-conteúdo real por propriedades e slots. Ajuste variações pelas
-propriedades; não edite cor nem espaçamento dentro do componente para uma
-tela só.
+conteúdo real por propriedades e slots. Adapte as variantes dos componentes do
+registro ao tema lido em `designfy theme show` (sem cores fixas) e confira o
+contraste com `designfy theme check`; não edite cor nem espaçamento literal
+dentro do componente para uma tela só.
 
 ### 5. Completar os estados
 

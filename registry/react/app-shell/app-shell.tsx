@@ -99,7 +99,7 @@ export function AppShell({ brand, mark, navigationLabel = "Main navigation", gro
         onClick={() => { if (drawer) setMobile(false); }}
         className={cn("relative isolate flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg text-sm font-medium hover:bg-sidebar-accent", rail ? "justify-center" : "px-3", current && "text-sidebar-primary", nested && !rail && "pl-8")}>
         {current && (reduced ? <span className="absolute inset-0 -z-10 rounded-lg bg-sidebar-accent" /> : <motion.span layoutId="active" transition={{ duration: 0.18 }} className="absolute inset-0 -z-10 rounded-lg bg-sidebar-accent" />)}
-        <span aria-hidden className="shrink-0">{item.icon ?? <LayoutGrid size={16} />}</span>
+        <span aria-hidden className={cn("grid size-7 shrink-0 place-items-center rounded-md", current && "bg-sidebar-primary text-sidebar-primary-foreground")}>{item.icon ?? <LayoutGrid size={16} />}</span>
         {!rail && <><span className="min-w-0 flex-1 truncate">{item.label}</span>{item.badge}</>}
       </a>;
       return <li key={item.href}>
@@ -116,7 +116,7 @@ export function AppShell({ brand, mark, navigationLabel = "Main navigation", gro
         <div className={cn("flex min-h-18 items-center", rail ? "justify-center" : "px-2")}>{rail ? mark ?? <LayoutGrid aria-hidden size={20} /> : brand}</div>
         <nav aria-label={navigationLabel} className="flex-1 space-y-5 overflow-y-auto py-4">
           {groups?.map((group) => <div key={group.label}>
-            <p className={cn("mb-2 px-3 text-xs font-semibold text-muted-foreground", rail && "sr-only")}>{group.label}</p>
+            <p className={cn("mb-2 px-3 text-xs font-semibold text-sidebar-foreground/70", rail && "sr-only")}>{group.label}</p>
             <ul className="grid gap-1">{group.items.map((item) => renderLink(item))}</ul>
           </div>)}
         </nav>
@@ -125,13 +125,13 @@ export function AppShell({ brand, mark, navigationLabel = "Main navigation", gro
     </LayoutGroup></TooltipProvider>;
   }
 
-  const button = "df-press grid size-11 shrink-0 place-items-center rounded-lg hover:bg-muted";
-  return <div className={cn("min-h-dvh bg-background text-foreground", groups?.length && (collapsed ? "lg:pl-18" : "lg:pl-60"), className)}>
-    <a href={`#${id}-main`} className="sr-only z-50 rounded-lg bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-4">Skip to main content</a>
-    {!!groups?.length && <aside className={cn("fixed inset-y-0 start-0 z-20 hidden overflow-hidden border-e border-sidebar-border bg-sidebar text-sidebar-foreground lg:block", collapsed ? "w-18" : "w-60")}>
+  const button = "df-press grid size-11 shrink-0 place-items-center rounded-md hover:bg-muted";
+  return <div className={cn("min-h-dvh bg-background text-foreground", groups?.length && (collapsed ? "lg:pl-(--sidebar-width-collapsed)" : "lg:pl-(--sidebar-width)"), className)}>
+    <a href={`#${id}-main`} className="sr-only z-50 rounded-md bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-4">Skip to main content</a>
+    {!!groups?.length && <aside className={cn("fixed inset-y-0 start-0 z-20 hidden overflow-hidden border-e border-sidebar-border bg-sidebar text-sidebar-foreground lg:block", collapsed ? "w-(--sidebar-width-collapsed)" : "w-(--sidebar-width)")}>
       <div key={String(collapsed)} className={cn("h-full", railChanged && (collapsed ? "motion-safe:animate-[df-slide-in-right_200ms_ease-out_both]" : "motion-safe:animate-[df-slide-in-left_200ms_ease-out_both]"))}>{navigation(collapsed, false)}</div>
     </aside>}
-    <header className={cn("sticky top-0 z-10 flex min-h-16 items-center gap-2 border-b border-transparent bg-background px-4 sm:gap-3 lg:px-7", scrolled && "border-border")}>
+    <header className={cn("sticky top-0 z-10 flex min-h-(--header-height) items-center gap-2 border-b border-transparent bg-background px-4 sm:gap-3 lg:px-(--spacing-gutter)", scrolled && "border-border")}>
       {!!groups?.length ? <>
         <Sheet open={mobile} onOpenChange={(open) => { if (open) drawerRoute.current = routeKey; setMobile(open); }}>
           <SheetTrigger className={cn(button, "lg:hidden")} aria-label="Open navigation"><Menu aria-hidden size={20} /></SheetTrigger>
@@ -146,7 +146,7 @@ export function AppShell({ brand, mark, navigationLabel = "Main navigation", gro
       </div>}
       <div className="ms-auto flex items-center gap-2">{tools && <div className="hidden items-center gap-2 sm:flex">{tools}</div>}{account}</div>
     </header>
-    <div className={cn("mx-auto max-w-[100rem] px-4 py-6 sm:px-6 lg:px-8 lg:py-9", rightPanel && "grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(14rem,18rem)]")}>
+    <div data-layout="fluid" className={cn("w-full px-4 py-6 sm:px-6 lg:px-(--spacing-gutter) lg:py-(--spacing-section)", rightPanel && "grid gap-(--spacing-gutter) xl:grid-cols-[minmax(0,1fr)_minmax(14rem,18rem)]")}>
       <main ref={main} id={`${id}-main`} tabIndex={-1} className="min-w-0">
         {children}
       </main>

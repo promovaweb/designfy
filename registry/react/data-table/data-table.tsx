@@ -9,9 +9,9 @@ import {
   rowPaginationFeature, rowSelectionFeature, rowSortingFeature, sortFn_alphanumeric, sortFn_text, tableFeatures, useTable, type RowData,
 } from "@tanstack/react-table";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Switch } from "@/components/ui/switch";
 import { cn } from "@designfy/components/lib/cn";
 
 const features = tableFeatures({
@@ -106,7 +106,7 @@ export function DataTable<T extends RowData>({ label, rows, columns, rowId, page
   const sortIcon = (direction: false | "asc" | "desc") => direction === "asc" ? <ArrowUp aria-hidden size={14} /> : direction === "desc" ? <ArrowDown aria-hidden size={14} /> : <ArrowUpDown aria-hidden size={14} />;
   const pageIndex = table.state.pagination.pageIndex;
 
-  return <section aria-label={label} aria-busy={loading || undefined} className={cn("@container min-w-0 rounded-xl border border-border bg-card", className)}>
+  return <section aria-label={label} aria-busy={loading || undefined} className={cn("@container min-w-0 rounded-lg border border-border bg-card", className)}>
     {(toolbar || rows.length > 0) && <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2 sm:px-4">
       {toolbar}
       <DropdownMenu>
@@ -131,7 +131,7 @@ export function DataTable<T extends RowData>({ label, rows, columns, rowId, page
         <table className="w-full border-separate border-spacing-0 text-sm">
           <caption className="sr-only">{label}</caption>
           <thead className="sticky top-0 z-10 bg-muted text-muted-foreground"><tr>
-            {bulkActions && <th scope="col" className="border-b border-border px-2"><label className="grid size-11 place-items-center"><Checkbox aria-label="Select page" checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() ? "indeterminate" : false)} onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked === true)} /></label></th>}
+            {bulkActions && <th scope="col" className="border-b border-border px-2"><label className="grid size-11 place-items-center"><Switch aria-label="Select page" checked={table.getIsAllPageRowsSelected()} onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked === true)} /></label></th>}
             {visible.map((column, index) => {
               const meta = metadata.get(column.id);
               const direction = column.getIsSorted();
@@ -145,7 +145,7 @@ export function DataTable<T extends RowData>({ label, rows, columns, rowId, page
           </tr></thead>
           <tbody>{page.map((row) => <Fragment key={row.id}><motion.tr initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} layout={reduced || page.length > 30 ? false : "position"} transition={{ duration: 0.18 }}
             className={cn("group hover:bg-muted/60", row.getIsSelected() && "bg-accent")}>
-            {bulkActions && <td className="border-b border-border px-2"><label className="grid size-11 place-items-center"><Checkbox aria-label={`Select ${row.id}`} checked={row.getIsSelected()} onCheckedChange={(checked) => row.toggleSelected(checked === true)} /></label></td>}
+            {bulkActions && <td className="border-b border-border px-2"><label className="grid size-11 place-items-center"><Switch aria-label={`Select ${row.id}`} checked={row.getIsSelected()} onCheckedChange={(checked) => row.toggleSelected(checked === true)} /></label></td>}
             {row.getVisibleCells().map((cell, index) => <td key={cell.id} className={cn("border-b border-border px-4 py-3", metadata.get(cell.column.id)?.numeric && "text-end tabular-nums", responsive === "scroll" && index === 0 && !bulkActions && "sticky start-0 bg-card group-hover:bg-muted")}>
               <table.FlexRender cell={cell} />
             </td>)}
@@ -155,7 +155,7 @@ export function DataTable<T extends RowData>({ label, rows, columns, rowId, page
       </div>
       {responsive === "cards" && <>
         <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2 md:hidden">
-          {bulkActions && <label className="flex min-h-11 items-center gap-2 text-sm"><Checkbox checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() ? "indeterminate" : false)} onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked === true)} />Select page</label>}
+          {bulkActions && <label className="flex min-h-11 items-center gap-2 text-sm"><Switch checked={table.getIsAllPageRowsSelected()} onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked === true)} />Select page</label>}
           <DropdownMenu>
             <DropdownMenuTrigger asChild><Button type="button" variant="ghost" className="df-press ms-auto h-11"><ArrowUpDown aria-hidden />Sort</Button></DropdownMenuTrigger>
             <DropdownMenuContent align="end">{visible.filter((column) => column.getCanSort()).map((column) => <DropdownMenuItem key={column.id} onSelect={() => column.toggleSorting(column.getIsSorted() === "asc")} className="min-h-11">{metadata.get(column.id)?.label}{sortIcon(column.getIsSorted())}</DropdownMenuItem>)}</DropdownMenuContent>
@@ -163,7 +163,7 @@ export function DataTable<T extends RowData>({ label, rows, columns, rowId, page
         </div>
         <ul className="divide-y divide-border md:hidden">{page.map((row) => <motion.li initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} layout={reduced || page.length > 30 ? false : "position"} transition={{ duration: 0.18 }} key={row.id} className={cn("min-w-0 px-4 py-3", row.getIsSelected() && "bg-accent")}>
           <div className="flex items-start gap-2">
-            {bulkActions && <label className="grid min-h-11 min-w-11 place-items-center"><Checkbox aria-label={`Select ${row.id}`} checked={row.getIsSelected()} onCheckedChange={(checked) => row.toggleSelected(checked === true)} /></label>}
+            {bulkActions && <label className="grid min-h-11 min-w-11 place-items-center"><Switch aria-label={`Select ${row.id}`} checked={row.getIsSelected()} onCheckedChange={(checked) => row.toggleSelected(checked === true)} /></label>}
             <dl className="min-w-0 flex-1 divide-y divide-border">
               {row.getVisibleCells().filter((cell) => !cardColumns.length || cardColumns.includes(cell.column)).map((cell) => <div key={cell.id} className="flex flex-wrap justify-between gap-x-3 gap-y-1 py-2 text-sm">
                 <dt className="text-muted-foreground">{metadata.get(cell.column.id)?.label}</dt>

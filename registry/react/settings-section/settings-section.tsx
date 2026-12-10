@@ -65,7 +65,7 @@ export function SettingsSection({ title, description, headingLevel = 3, children
   }
   const busy = status.state === "saving";
   const Content = onSave ? "form" : "div";
-  return <section aria-labelledby={id} className={cn("min-w-0 overflow-hidden rounded-xl border border-border bg-card", danger && "border-destructive/40", className)}>
+  return <section aria-labelledby={id} className={cn("min-w-0 overflow-hidden rounded-lg border border-border bg-card", danger && "border-destructive/40", className)}>
     <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-4 sm:px-6">
       <div><Heading id={id} className={cn("font-heading text-lg font-semibold", danger && "text-destructive")}>{title}</Heading>
         {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}</div>{edit}

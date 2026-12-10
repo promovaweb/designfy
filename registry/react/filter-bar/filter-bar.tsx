@@ -42,7 +42,7 @@ export function FilterBar({ query, searchLabel = "Search", attributes = [], date
   const controls = () => <>
     {attributes.map(({ id, label, value, options }) => <label className="grid gap-1 text-sm" key={id}>
       <span className="sr-only">{label}</span>
-      <select value={value} onChange={(event) => onChange(id, event.target.value)} className="min-h-11 rounded-lg border border-input bg-background px-3 text-sm">
+      <select value={value} onChange={(event) => onChange(id, event.target.value)} className="min-h-11 rounded-md border border-input bg-background px-3 text-sm">
         <option value="">{label}: All</option>
         {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
       </select>
@@ -70,7 +70,7 @@ export function FilterBar({ query, searchLabel = "Search", attributes = [], date
       <AnimatePresence initial={false}>
         {chips.map((chip) => <motion.button type="button" key={chip.id} aria-label={`Remove ${chip.label}`} onClick={chip.remove}
           initial={reduced ? false : { opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={reduced ? undefined : { opacity: 0, scale: 0.9 }} transition={{ duration: reduced ? 0 : 0.15 }}
-          className="df-press inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg bg-muted px-3 text-xs font-medium hover:bg-accent">
+          className="df-press inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm bg-muted px-3 text-xs font-medium hover:bg-accent">
           <span className="truncate">{chip.label}</span><X aria-hidden size={14} />
         </motion.button>)}
       </AnimatePresence>

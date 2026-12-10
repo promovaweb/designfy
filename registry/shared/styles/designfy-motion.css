@@ -379,6 +379,73 @@
   }
 }
 
+/* Live connection dot: one soft ring expands from the dot, stopped under reduced motion. */
+@keyframes df-live-ping {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@utility df-live-dot {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: currentColor;
+    animation: df-live-ping 2.4s ease-out infinite;
+  }
+}
+
+/* Delays skeleton appearance by --duration-wait so fast responses never flash. */
+@utility df-skeleton-wait {
+  animation: df-fade-in var(--duration-instant) linear var(--duration-wait) backwards;
+}
+
+/* Progress ring arc transition (stroke-dashoffset only, no layout). */
+@utility df-ring-arc {
+  transition: stroke-dashoffset var(--duration-draw) var(--ease-out-expo);
+}
+
+/* Sliding tab indicator by transform only. */
+@utility df-tab-ink {
+  transition: transform var(--duration-base) var(--ease-out-expo), opacity var(--duration-instant) linear;
+}
+
+/* First-load staggered table rows, disabled once [data-settled] is set. */
+@keyframes df-row-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+.df-rows-enter > tr {
+  animation: df-row-rise var(--duration-base) var(--ease-out-expo) backwards;
+}
+.df-rows-enter > tr:nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
+.df-rows-enter > tr:nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+.df-rows-enter > tr:nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
+.df-rows-enter > tr:nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
+.df-rows-enter > tr:nth-child(6) { animation-delay: calc(var(--stagger) * 5); }
+.df-rows-enter > tr:nth-child(7) { animation-delay: calc(var(--stagger) * 6); }
+.df-rows-enter > tr:nth-child(8) { animation-delay: calc(var(--stagger) * 7); }
+.df-rows-enter > tr:nth-child(9) { animation-delay: calc(var(--stagger) * 8); }
+.df-rows-enter > tr:nth-child(n + 10) { animation-delay: calc(var(--stagger) * 9); }
+
+[data-settled] > .df-rows-enter > tr,
+[data-settled] .df-rows-enter > tr {
+  animation: none;
+}
+
 /* Loops stop when their element leaves the viewport (set by the script). */
 [data-df-paused],
 [data-df-paused] * {
@@ -412,8 +479,20 @@
     clip-path: none !important;
   }
 
-  .df-marquee > * {
+  .df-marquee > *,
+  .df-rows-enter > tr,
+  .df-skeleton-wait {
     animation: none;
+  }
+
+  .df-live-dot::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .df-ring-arc,
+  .df-tab-ink {
+    transition: none;
   }
 
   /* A spinner or progress that must keep running opts back in. */

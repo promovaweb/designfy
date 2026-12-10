@@ -1,9 +1,12 @@
 # Tokens e ligação com o Tailwind 4
 
-O arquivo de tokens é um CSS com três blocos: os valores por tema (`:root`
-e `.dark`), a ponte para o Tailwind (`@theme inline`) e os tokens que não
-mudam com o tema (`@theme`). O modelo completo está em
-[assets/tema-inicial.css](../assets/tema-inicial.css).
+O arquivo de tokens é um CSS com quatro partes: os valores do tema padrão
+(`:root` para Marinho claro e `.dark` para Marinho escuro), a variante
+verde-água do Specsfy (`[data-theme="teal"]`, claro e escuro), a ponte para o
+Tailwind (`@theme inline`) e os tokens independentes de tema (`@theme`). O
+modelo completo está em [assets/tema-inicial.css](../assets/tema-inicial.css),
+e a direção visual completa em
+[references/padrao-promovaweb.md](padrao-promovaweb.md).
 
 ## Anatomia
 
@@ -58,16 +61,16 @@ Os nomes seguem o shadcn. Cada superfície tem o seu par de texto.
 | `card` | cartão e painel | `card-foreground` |
 | `popover` | menu, diálogo, dica | `popover-foreground` |
 | `muted` | faixa tingida, fundo de bloco secundário | `muted-foreground` (também sobre `background`) |
-| `primary` | ação principal, link, item ativo | `primary-foreground` |
+| `primary` | ação principal, link, foco, item ativo | `primary-foreground` (e `primary-fill` / `primary-fill-foreground` quando o botão preenchido usa tom claro como limão no modo claro) |
 | `secondary` | ação secundária preenchida | `secondary-foreground` |
 | `accent` | realce de hover, destaque suave | `accent-foreground` |
-| `destructive` | perda de dados, erro | `destructive-foreground` |
-| `success`, `warning`, `info` | estados | `*-foreground` |
-| `border` | linhas e contornos | sobre a superfície, 3:1 quando delimita um campo |
-| `input` | borda de campo | sobre `background` e `card` |
+| `destructive` | perda de dados, erro | `destructive-foreground`, `destructive-soft`, `destructive-line` |
+| `success`, `warning`, `info` | estados | `*-foreground`, `*-soft`, `*-line` |
+| `border`, `border-strong` | linhas discretas (`border`) e contorno de controle a 3:1 (`border-strong`) | sobre `background` e `card` |
+| `input` | borda de campo (alinhada a `border-strong`, >= 3:1) | sobre `background` e `card` |
 | `ring` | anel de foco | 3:1 contra o que está atrás |
-| `chart-1` a `chart-5` | séries de gráfico | distinguíveis entre si e de `card` |
-| `sidebar`, `sidebar-foreground`, `sidebar-primary`, `sidebar-accent`, `sidebar-border`, `sidebar-ring` | shell de sistema | pares próprios |
+| `chart-1` a `chart-5`, `chart-ref`, `chart-grid` | séries, linha de referência e grade de gráfico | >= 3:1 sobre `card` |
+| `sidebar`, `sidebar-foreground`, `sidebar-primary`, `sidebar-accent`, `sidebar-border`, `sidebar-ring` | shell de sistema (escuro nos dois modos no padrão Promovaweb) | pares próprios |
 
 `success`, `warning` e `info` não existem no shadcn padrão; o Designfy os
 acrescenta porque toda tela de sistema precisa deles. Papel novo entra com
@@ -77,12 +80,14 @@ o seu `*-foreground`, nos dois temas, e com a linha em `@theme inline`.
 
 | Token | Função |
 | --- | --- |
-| `--df-font-sans`, `--df-font-heading`, `--df-font-mono` | famílias; viram `font-sans`, `font-heading`, `font-mono` |
-| `--text-display`, `--text-headline`, `--text-title`, `--text-lead` | escala fluida de títulos e do parágrafo de abertura |
-| `--radius` | raio base; gera `rounded-sm` a `rounded-2xl` |
-| `--container-max`, `--gutter`, `--section-space`, `--header-height` | largura, margens e ritmo; usados por `df-container` e `df-section` |
-| `--duration-instant`, `--duration-fast`, `--duration-base`, `--duration-slow`, `--duration-slower` | durações |
-| `--stagger`, `--reveal-distance` | intervalo entre itens e distância da entrada |
+| `--df-font-sans`, `--df-font-heading`, `--df-font-mono` | famílias (padrão: Inter, Space Grotesk e JetBrains Mono); viram `font-sans`, `font-heading`, `font-mono` |
+| `--text-display`, `--text-headline`, `--text-title`, `--text-lead`, `--text-figure`, `--text-code` | escala fluida de títulos, números de resumo (`text-figure`) e código inline (`text-code`) |
+| `--radius` | raio base (`0.75rem`, 12 px); gera `rounded-sm` (6 px), `rounded-md` (8 px), `rounded-lg` (12 px), `rounded-xl` (16 px) e `rounded-2xl` (20 px) |
+| `--shadow-card`, `--shadow-overlay` | cartões planos (`none`) e sombra exclusiva de sobreposições |
+| `--container-max`, `--gutter`, `--section-space` | largura, margens e ritmo de site; usados por `df-container` e `df-section` |
+| `--spacing-gutter`, `--spacing-section`, `--sidebar-width`, `--sidebar-width-collapsed`, `--header-height` | ritmo e shell de web apps (`20 px`, `24 px`, `17rem`, `4rem`, `3.5rem`) e utilidade `df-fluid` |
+| `--duration-instant`, `--duration-fast`, `--duration-base`, `--duration-slow`, `--duration-draw`, `--duration-wait`, `--duration-slower` | durações (120 ms a 400 ms em interações de sistema) |
+| `--stagger`, `--reveal-distance` | intervalo entre itens (`45 ms`) e distância da entrada |
 | `--ease-out-quart`, `--ease-out-expo`, `--ease-in-quart`, `--ease-in-out-quart`, `--ease-spring` | curvas; viram `ease-out-expo` e as demais |
 
 ## Ligar no projeto

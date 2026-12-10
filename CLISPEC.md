@@ -177,6 +177,7 @@ O binário não guarda segredo próprio; o cofre vem do starter kit.
 | [0001](specs/0001-fundacao-do-framework.md) | done | catálogos, skills, dependências, MCP, componentes, paleta, capturas, viewspec, TUI e tools |
 | [0002](specs/0002-tailwind-3-e-projetos.md) | done | Tailwind 3 e seleção de projeto |
 | [0003](specs/0003-theme-discovery-and-contrast.md) | done | Descoberta de tema e contraste de escalas próprias |
+| [0004](specs/0004-design-system-padrao.md) | done | Design system padrão (SetupVibe web e painel do Specsfy) |
 
 ## Notes
 
@@ -196,3 +197,4 @@ O binário não guarda segredo próprio; o cofre vem do starter kit.
   leva o navegador.
 - 2026-11-24: spec 0002 (Tailwind 3 e seleção de projeto) concluída.
 - 2026-11-24: spec 0003 (Descoberta de tema e contraste de escalas próprias) concluída.
+- 2026-12-09: spec 0004 (Design system padrão a partir do SetupVibe web e do painel do Specsfy) concluída.

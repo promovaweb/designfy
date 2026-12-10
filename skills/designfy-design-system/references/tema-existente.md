@@ -50,11 +50,22 @@ correção.
 
 ## Componente do registro num tema da casa
 
-Os itens do registro usam os papéis do shadcn. Num tema com escala própria:
+Os itens do registro usam os papéis do shadcn/Tailwind (`background`, `card`,
+`muted`, `foreground`, `muted-foreground`, `primary`, `border`, `input`, `ring`,
+`sidebar-*`, `chart-*`) e herdam raio, fontes, densidade e movimento dos tokens.
+Ao criar telas num projeto que já tem tema:
+
+1. Leia o tema real com `designfy theme show --json`.
+2. Mapeie os tokens da casa para os papéis esperados pelos componentes (sem
+   introduzir cores fixas nem substituir a paleta do projeto).
+3. Ajuste variantes dos componentes copiados (`variant`, `size`, `layout`,
+   `density`) para acompanhar a linguagem da casa.
+4. Confira o resultado com `designfy theme check --json`.
 
 | Projeto | Caminho |
 | --- | --- |
-| Tailwind 4, escala própria | mapeie os papéis no `@theme inline` de um CSS importado depois do tema (`--color-background: var(--bg-page)`, `--color-primary: var(--color-primary-800)`) e copie os itens sem mexer neles |
+| Sem tema próprio | instale `designfy-theme` e `designfy-motion` e aplique o padrão Promovaweb (`default` Marinho ou `[data-theme="teal"]`, ver [padrao-promovaweb.md](padrao-promovaweb.md)) |
+| Tailwind 4, escala própria | mapeie os papéis no `@theme inline` de um CSS importado depois do tema (`--color-background: var(--bg-page)`, `--color-card: var(--bg-surface)`, `--color-primary: var(--color-primary-800)`) e copie os itens sem mexer em cor |
 | Tailwind 3 | `components add` recusa por padrão; use o item como referência de estrutura, estados e movimento e escreva a peça no padrão do projeto |
 | Tokens do Astrofy (`.astrofy/design/design-system.json`) | nomeie os tokens semânticos com os papéis do shadcn no JSON, ou mapeie no `@theme inline` de um CSS autoral; o CSS gerado por `astrofy tokens build` não é editado à mão |
 

@@ -58,10 +58,14 @@ Modelos prontos em `assets/`: [pedido-de-esclarecimento.md](assets/pedido-de-esc
    `designfy catalog list --kind <tipo>` e `designfy catalog show <id>`. Só
    crie um fragmento fora do catálogo depois de conferir que nenhum cobre a
    função, e registre o motivo em `## Notas`.
-5. **Um só design system.** Cores, tipografia, raios e espaçamento vêm do
-   tema do Tailwind do projeto. Nenhuma cor literal, nenhuma classe de
+5. **Um só design system, adaptado ao tema do projeto.** Antes de criar uma
+   tela, leia o tema do projeto com `designfy theme show`, mapeie os tokens da
+   casa para os papéis do Designfy/shadcn e ajuste as variantes dos componentes
+   do registro ao tema encontrado, conferindo com `designfy theme check`. Sem
+   tema próprio, aplique o padrão do Designfy (`designfy-theme`, Marinho
+   padrão ou `[data-theme="teal"]`). Nenhuma cor literal, nenhuma classe de
    paleta fixa (`bg-indigo-500`) e nenhuma `font-family` fora do arquivo de
-   tokens. Confira com `designfy theme show` e `designfy theme check`.
+   tokens.
 6. **Movimento é o padrão.** Toda tela tem algum movimento com função:
    entrada, resposta ao toque, troca de estado ou rolagem. Todo movimento
    tem versão parada para `prefers-reduced-motion`. Tela parada só quando o

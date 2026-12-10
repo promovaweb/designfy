@@ -47,7 +47,7 @@ export function ChartCard({ title, description, headingLevel = 2, summary, confi
   const reduced = useReducedMotion();
   const titleId = useId();
   const summaryId = useId();
-  return <section aria-labelledby={titleId} aria-busy={state === "loading" || undefined} className={cn("@container min-w-0 rounded-xl border border-border bg-card p-4 sm:p-6", className)}>
+  return <section aria-labelledby={titleId} aria-busy={state === "loading" || undefined} className={cn("@container min-w-0 rounded-lg border border-border bg-card p-4 sm:p-6", className)}>
     <header className="flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0">
         <Heading id={titleId} className="font-heading text-lg font-semibold">{title}</Heading>
@@ -55,7 +55,7 @@ export function ChartCard({ title, description, headingLevel = 2, summary, confi
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {period}
-        {state === "ready" && <button type="button" onClick={() => { setFinished(animationKey); setTabular(!tabular); }} aria-pressed={tabular} aria-label="View as table" className="df-press grid size-11 place-items-center rounded-lg border border-border hover:bg-muted aria-pressed:bg-accent">
+        {state === "ready" && <button type="button" onClick={() => { setFinished(animationKey); setTabular(!tabular); }} aria-pressed={tabular} aria-label="View as table" className="df-press grid size-11 place-items-center rounded-md border border-input hover:bg-muted aria-pressed:bg-accent">
           {tabular ? <ChartNoAxesCombined aria-hidden size={17} /> : <Table2 aria-hidden size={17} />}
         </button>}
       </div>

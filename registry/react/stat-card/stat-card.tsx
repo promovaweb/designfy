@@ -45,10 +45,10 @@ function Count({ value, format = (number) => Math.round(number).toLocaleString()
 export function StatCard({ label, value, format, change, trend, goal, icon, detail, loading, error, className }: StatCardProps) {
   const span = trend?.length ? Math.max(1, Math.max(...trend) - Math.min(...trend)) : 1;
   const points = trend?.map((sample, index) => `${2 + index * 96 / Math.max(1, trend.length - 1)},${27 - (sample - Math.min(...trend)) * 22 / span}`).join(" ");
-  return <article aria-busy={loading || undefined} className={cn("@container flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:p-5", className)}>
+  return <article aria-busy={loading || undefined} className={cn("@container flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-card p-4 sm:p-5", className)}>
     <dl className="min-w-0">
       <dt className="flex items-center justify-between gap-2 text-sm font-medium text-muted-foreground">{label}{icon && <span aria-hidden className="text-primary">{icon}</span>}</dt>
-      <dd className="relative mt-3 flex min-h-9 flex-wrap items-end justify-between gap-x-2 font-heading text-3xl font-semibold tracking-tight tabular-nums">
+      <dd className="df-figure relative mt-3 flex min-h-9 flex-wrap items-end justify-between gap-x-2 text-3xl font-semibold tracking-tight tabular-nums">
         {loading ? <><Skeleton className="h-8 w-24 animate-none" /><span className="sr-only">Loading</span></>
           : error ? <span className="text-sm font-medium tracking-normal text-destructive">{error}</span>
           : value === null ? <><span aria-hidden>—</span><span className="sr-only">No data</span></>
@@ -58,7 +58,7 @@ export function StatCard({ label, value, format, change, trend, goal, icon, deta
     </dl>
     {loading ? <Skeleton className="h-4 w-28 animate-none" /> : !error && value !== null && <>
       {change && <div key={change.value} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs motion-safe:animate-df-fade-in">
-        <span className={cn("inline-flex items-center gap-1 rounded-md px-1.5 py-1 font-medium tabular-nums", change.value > 0 ? "bg-success/10 text-success" : change.value < 0 ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground")}>
+        <span className={cn("inline-flex items-center gap-1 rounded-sm px-2 py-0.5 font-medium tabular-nums", change.value > 0 ? "bg-success/10 text-success" : change.value < 0 ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground")}>
           {change.value > 0 ? <ArrowUpRight aria-hidden size={13} /> : change.value < 0 ? <ArrowDownRight aria-hidden size={13} /> : null}{change.value > 0 ? "+" : ""}{change.value}%
         </span>
         <span className="text-muted-foreground">{change.text}</span>

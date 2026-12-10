@@ -13,6 +13,7 @@ tudo vem dos papéis definidos aqui. Mudar a marca é mudar este arquivo.
 
 | Tarefa | Referência |
 | --- | --- |
+| Direção visual padrão do Designfy (SetupVibe + Specsfy v2) | [references/padrao-promovaweb.md](references/padrao-promovaweb.md) |
 | Estrutura do arquivo de tokens, papéis e ligação com o Tailwind 4 e o shadcn | [references/tokens.md](references/tokens.md) |
 | Escolher cor base, harmonia e gerar a paleta | [references/cores.md](references/cores.md) |
 | Contraste: pares, medidas e correção | [references/contraste.md](references/contraste.md) |
@@ -62,11 +63,14 @@ de tokens completo), [entrada.css](assets/entrada.css) (ordem dos imports),
     máscara; `decorative-only` nunca fica atrás de texto corrido.
 12. **Claro e escuro são derivados, não invertidos.** Cada papel tem valor
     próprio nos dois temas, com o contraste conferido nos dois.
-13. **Tema que já existe é descrito, não trocado.** Projeto com escalas
-    próprias, Tailwind 3 ou tokens gerados pelo Astrofy segue
-    [references/tema-existente.md](references/tema-existente.md): as
-    regras 2 a 4 valem para tema novo e para componente copiado do registro,
-    não para reescrever o tema da casa.
+13. **Tema que já existe é descrito e mapeado, não trocado.** Projeto com
+    escalas próprias, Tailwind 3 ou tokens gerados pelo Astrofy segue
+    [references/tema-existente.md](references/tema-existente.md): leia o tema
+    com `designfy theme show`, mapeie os papéis da casa para os papéis do
+    Designfy via `@theme inline` e confira com `designfy theme check`. Sem tema
+    próprio, aplique o padrão de
+    [references/padrao-promovaweb.md](references/padrao-promovaweb.md)
+    (`default` Marinho ou variante `[data-theme="teal"]`).
 14. **Mudança no tema atualiza o guia.** Cor base, harmonia, pares medidos,
     fontes e raios ficam descritos no `VIEWSPEC.md` na mesma mudança.
 
@@ -106,28 +110,31 @@ Ligue no CSS de entrada do projeto na ordem de
 
 ### 3. Definir a paleta
 
-1. Cor base: a da marca, quando existe. Sem marca, escolha em
-   [assets/paletas.md](assets/paletas.md) pelo tipo de produto e confirme
-   com a pessoa em uma pergunta, com três opções.
-2. Harmonia: `designfy palette wheel <cor>` mostra as relações. Escolha
-   com [references/cores.md](references/cores.md#escolher-a-harmonia).
-3. Gere e grave:
+1. Sem marca definida: use o padrão oficial já presente em
+   `designfy-theme.css` (`default` Marinho do SetupVibe web, ou
+   `[data-theme="teal"]` verde-água do Specsfy v2, descritos em
+   [assets/paletas.md](assets/paletas.md)).
+2. Com marca própria: `designfy palette wheel <cor>` mostra as relações.
+   Escolha a harmonia com [references/cores.md](references/cores.md#escolher-a-harmonia).
+3. Gere e grave quando precisar de uma paleta customizada:
 
    ```bash
    designfy palette generate --base "#2AD5BE" --harmony split-complementary --format css
    ```
 
    Substitua os blocos `:root` e `.dark` do arquivo de tokens pelos papéis
-   gerados. Mantenha os tokens de tipo, forma, layout e movimento.
+   gerados. Mantenha os tokens de tipo, forma, densidade, layout e movimento.
 4. `designfy theme check`. Corrija cada par reprovado com
    [references/contraste.md](references/contraste.md).
 
 ### 4. Definir a tipografia
 
-Escolha o par em [assets/pares-tipograficos.md](assets/pares-tipograficos.md),
-instale as fontes (`@fontsource-variable/...`), importe uma vez no CSS de
-entrada e aponte `--df-font-heading` e `--df-font-sans`. Ajuste a escala de
-títulos se a fonte for larga ou condensada
+O padrão do Designfy usa Space Grotesk em `--df-font-heading`, Inter em
+`--df-font-sans` e JetBrains Mono em `--df-font-mono`, servidas localmente
+pelo projeto. Para trocar o par tipográfico, escolha em
+[assets/pares-tipograficos.md](assets/pares-tipograficos.md), instale as
+fontes (`@fontsource-variable/...`), importe uma vez no CSS de entrada e
+ajuste a escala de títulos se a fonte for larga ou condensada
 ([references/tipografia.md](references/tipografia.md)).
 
 ### 5. Definir forma, espaço e fundos

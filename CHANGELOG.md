@@ -4,6 +4,19 @@ Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-09
+
+### Adicionado
+
+- Design system padrão do Designfy baseado no SetupVibe web e no painel do Specsfy v2 (`specs/0004-design-system-padrao.md`): tema `default` Marinho (claro e escuro) e variante `[data-theme="teal"]` verde-água em `registry/shared/styles/designfy-theme.css` e `skills/designfy-design-system/assets/tema-inicial.css`, com tipografia Space Grotesk + Inter + JetBrains Mono, raios 6/8/12/16 px, ritmo 20/24 px, bordas `border-strong`, superfícies `*-soft`/`*-line` de estado, sombras de sobreposição e utilidades `df-fluid` e `df-figure`.
+- Utilidades de movimento para telas de sistema em `registry/shared/styles/designfy-motion.css` (`df-live-dot`, `df-skeleton-wait`, `df-ring-arc`, `df-tab-ink`, `df-rows-enter`), todas com versão parada em `prefers-reduced-motion: reduce`.
+- Referência `skills/designfy-design-system/references/padrao-promovaweb.md` com a direção visual completa (linguagem SaaS, shell fluido, superfícies, bordas, tabelas com Switch, formulários, gráficos, estados, movimento e revisão visual).
+
+### Alterado
+
+- Skills `designfy`, `designfy-design-system`, `designfy-components` e `designfy-webapps` (mais `assets/paletas.md`, `references/tokens.md` e `references/tema-existente.md`) passam a adotar o padrão Promovaweb como default e exigem leitura do tema com `designfy theme show`, mapeamento de papéis e conferência com `designfy theme check` antes de compor telas.
+- Componentes do registro ajustados ao padrão: `app-shell` com layout fluido sem largura máxima fixa e tokens de largura da barra lateral, `data-table` com `Switch` no lugar de `Checkbox` na seleção, e raios/densidade alinhados em `card`, `stat-card`, `chart-card`, `settings-section`, `form-layout`, `filter-bar` e `empty-state`.
+
 ## [0.3.1] - 2026-12-05
 
 ### Corrigido

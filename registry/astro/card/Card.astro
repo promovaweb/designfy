@@ -53,7 +53,7 @@ const Heading = `h${headingLevel}` as "h3";
   aria-busy={loading || undefined}
   data-selected={selected || undefined}
   class={cn(
-    "@container relative min-w-0 rounded-xl border border-border bg-card text-card-foreground",
+    "@container relative min-w-0 rounded-lg border border-border bg-card text-card-foreground",
     href && !loading && "df-lift",
     highlighted && "bg-primary/5",
     selected && "border-primary",
@@ -97,7 +97,7 @@ const Heading = `h${headingLevel}` as "h3";
                   <a
                     href={href}
                     aria-current={selected ? "true" : undefined}
-                    class="after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
+                    class="after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
                   >
                     {title}
                   </a>

@@ -22,7 +22,7 @@ export interface EmptyStateProps {
 /** Explains a first-use, permission or no-results state. */
 export function EmptyState({ title, description, headingLevel = 2, illustration, primaryAction, secondaryAction, className }: EmptyStateProps) {
   const Heading = `h${headingLevel}` as const;
-  return <section className={cn("grid justify-items-center gap-3 px-4 py-10 text-center motion-safe:animate-df-fade-in sm:py-14", className)}>
+  return <section className={cn("grid justify-items-center gap-3 rounded-lg border border-dashed border-input/60 px-4 py-10 text-center motion-safe:animate-df-fade-in sm:py-14", className)}>
     {illustration && <div aria-hidden className="mb-2 text-primary motion-safe:animate-df-fade-up">{illustration}</div>}
     <Heading className="font-heading text-title font-semibold">{title}</Heading>
     <p className="max-w-[44ch] text-sm text-muted-foreground">{description}</p>

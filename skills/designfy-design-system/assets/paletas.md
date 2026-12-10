@@ -1,8 +1,26 @@
-# Cores base por tipo de produto
+# Paletas do padrão e cores base por tipo de produto
 
-Pontos de partida para projeto sem marca definida. Cada linha traz a cor
-base em OKLCH, a harmonia sugerida e o comando. Leve três opções à pessoa e
-gere a escolhida. Depois de gerar, rode `designfy theme check`.
+## Paletas oficiais do padrão Promovaweb
+
+`designfy-theme.css` já traz duas paletas completas, medidas em WCAG 2.2 AA nos
+modos claro e escuro, com barra lateral escura nos dois modos e estados
+separados (`success`, `warning`, `destructive`, `info` com `*-soft` e `*-line`):
+
+| Tema | Ativação | Superfícies (claro / escuro) | Acento (claro / escuro) | Uso |
+| --- | --- | --- | --- | --- |
+| `default` (Marinho, SetupVibe web) | padrão em `:root` e `.dark` | `#F4F6FA` / `#0B1424`, cartão `#FFFFFF` / `#111C2F` | `#4D7C0F` (texto/foco) e `#C5F23A` (`primary-fill`) / `#C5F23A` | Padrão do Designfy para produtos e sistemas novos sem marca definida |
+| `teal` (verde-água, Specsfy v2) | `[data-theme="teal"]` no `<html>` | `#F6F8F9` / `#05090B`, cartão `#FFFFFF` / `#0B1216` | `#15626A` / `#37E1D0` | Variante verde-água técnica com barra lateral petróleo escuro (`#021C26` / `#021016`) |
+
+Para usar a variante `teal`, adicione `data-theme="teal"` ao elemento `<html>`
+(combinável com `.dark` para o modo escuro). Não é preciso duplicar tokens nos
+componentes: todos os papéis trocam automaticamente.
+
+## Cores base por tipo de produto
+
+Pontos de partida quando o projeto pede uma paleta própria fora das duas
+oficiais. Cada linha traz a cor base em OKLCH, a harmonia sugerida e o comando.
+Leve três opções à pessoa e gere a escolhida. Depois de gerar, rode
+`designfy theme check`.
 
 | Produto | Clima | Base | Harmonia | Comando |
 | --- | --- | --- | --- | --- |
@@ -28,7 +46,7 @@ a) {nome} (recomendada): base {cor}, harmonia {tipo}. Passa {clima}.
 b) {nome}: base {cor}, harmonia {tipo}. Passa {clima}.
 c) {nome}: base {cor}, harmonia {tipo}. Passa {clima}.
 
-Você também pode me passar uma cor da marca em hex.
+Você também pode me passar uma cor da marca em hex, ou seguir com o padrão do Designfy (Marinho ou variante teal).
 ```
 
 A cor da marca, quando existe, vale mais que esta tabela.

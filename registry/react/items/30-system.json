@@ -141,7 +141,7 @@
     "registryDependencies": [
       "cn",
       "shadcn:button",
-      "shadcn:checkbox",
+      "shadcn:switch",
       "shadcn:dropdown-menu",
       "shadcn:skeleton",
       "designfy-motion"
