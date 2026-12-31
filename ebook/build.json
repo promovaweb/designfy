@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "version": "0.4.0",
-  "edition": "v0.4.0",
-  "generated_at": "2026-12-10T04:06:03Z",
-  "source_sha256": "ed24a83cf6f76a766b627eeaf0f58d907321fc371af73a7d670caa2c3f64214b",
+  "version": "0.4.1",
+  "edition": "v0.4.1",
+  "generated_at": "2026-12-31T20:26:52Z",
+  "source_sha256": "4fe3b096228abae8a3acf7a3fb74446a4ae3ca6c5005d76de6450bbf21e191f6",
   "sources": [
     ".ebook/build-ebook.mjs",
     ".ebook/epub.css",
@@ -35,12 +35,12 @@
   "document_metadata": {},
   "artifacts": {
     "pdf": {
-      "file": "Designfy-Guia-do-Usuario-v0.4.0.pdf",
-      "sha256": "80e6dba97bc612154d6ee8dd1099ee83bb445a9a4371915f12c12ab621ac68e4"
+      "file": "Designfy-Guia-do-Usuario-v0.4.1.pdf",
+      "sha256": "31cc7f4136a5825e4ec6dc5a9c5e7480eed36977f302637fee84598d6bcabcbe"
     },
     "epub": {
-      "file": "Designfy-Guia-do-Usuario-v0.4.0.epub",
-      "sha256": "895190579e9950e6e70cf155b575fbfff7792a8ac17da6c30eafff58eae5f859"
+      "file": "Designfy-Guia-do-Usuario-v0.4.1.epub",
+      "sha256": "352fa1b53f1ebfc1cc19cf5eb6b53a6444506a1be155cf8978ab4f2daeb831a4"
     }
   }
 }
